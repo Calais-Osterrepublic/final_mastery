@@ -36,6 +36,7 @@ class TestJournalMine(unittest.TestCase):
         journal.add_entry(path, "Echo Chamber", 5)
         journal.add_entry(path, "Crystal Gallery", 40)
 
+        # SKILL 1.5
         self.assertEqual(journal.total_gold(path), 60)
 
         

@@ -1,5 +1,8 @@
 def add_entry(path, place, gold):
     # SKILL 1.1
+    # "a" is designed to either add data to an existing file 
+    # or add a new file to add data there.
+    # "w" is for when you want to overwrite, "a" is if you want to "append" 
     with open(path, "a") as file:
         file.write(f"{place},{gold}\n")
 
@@ -9,14 +12,20 @@ def read_entries(path):
         with open(path, "r") as file:
             for line in file:
                 lines.append(line)
+    # SKILL 1.3
     except FileNotFoundError:
         print("The journal is empty.")
         return []
+    # SKILL 1.4
     else: # Runs if no exception
         line_output = []
         for line in lines:
+            # SKILL 1.2
             output = list((line.strip()).split(","))
+            
+            # Comment this line out to demonstrate SKILL 1.6
             output[1] = int(output[1])
+            
             line_output.append(tuple(output))
         return line_output
 
